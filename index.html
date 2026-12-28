@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zaproszenie na urodziny</title>
+<style>
+  :root {
+    --sciana: #1f3d33;
+    --papier: #f3ead6;
+    --tusz: #2a211b;
+    --tusz-jasny: #5f5042;
+    --bordo: #7a1f2b;
+    --linia: #a08a66;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: clamp(12px, 4vw, 56px) 12px;
+    color: var(--tusz);
+    font: 1.125rem/1.55 "Bodoni MT", "Bodoni 72", Didot, "Palatino Linotype", Georgia, serif;
+    background-color: var(--sciana);
+    /* tapeta: pędy, liście i kwiaty */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='160' viewBox='0 0 120 160'%3E%3Cg fill='none' stroke='%23416a58' stroke-width='2'%3E%3Cpath d='M60 0C20 30 20 50 60 80S100 130 60 160'/%3E%3Cpath d='M60 0C100 30 100 50 60 80S20 130 60 160'/%3E%3C/g%3E%3Cg fill='%23315a49'%3E%3Cpath d='M30 40C10 30 4 44 0 40 6 58 20 56 30 40ZM90 40c20-10 26 4 30 0-6 18-20 16-30 0ZM30 120c-20-10-26 4-30 0 6 18 20 16 30 0ZM90 120c20-10 26 4 30 0-6 18-20 16-30 0Z'/%3E%3Cpath d='M60 18c14 12 14 28 0 42-14-14-14-30 0-42ZM60 98c14 12 14 28 0 42-14-14-14-30 0-42Z'/%3E%3C/g%3E%3Cg fill='%23698a6c'%3E%3Ccircle cx='60' cy='80' r='5'/%3E%3Ccircle cx='60' cy='0' r='5'/%3E%3Ccircle cx='60' cy='160' r='5'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .karta {
+    position: relative;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: clamp(44px, 9vw, 72px) clamp(28px, 9vw, 76px);
+    background: var(--papier);
+    text-align: center;
+    box-shadow: 0 18px 50px rgb(0 0 0 / .45);
+  }
+
+  /* podwójna ramka drukarska */
+  .karta::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 5px double var(--tusz);
+    pointer-events: none;
+  }
+
+  .naroznik {
+    position: absolute;
+    width: 54px;
+    height: 54px;
+    padding: 4px;
+    background: var(--papier);
+    fill: none;
+    stroke: var(--bordo);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .lg { top: 8px; left: 8px; }
+  .pg { top: 8px; right: 8px; transform: scaleX(-1); }
+  .ld { bottom: 8px; left: 8px; transform: scaleY(-1); }
+  .pd { bottom: 8px; right: 8px; transform: scale(-1); }
+
+  p { margin: 0 0 1em; }
+
+  h1 {
+    margin: .3em 0 .35em;
+    color: var(--bordo);
+    font-size: clamp(2.6rem, 12vw, 5rem);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .wstep { font-size: 1.25rem; font-style: italic; }
+
+  .ozdobnik {
+    display: block;
+    width: 200px;
+    max-width: 70%;
+    margin: 28px auto;
+    fill: none;
+    stroke: var(--bordo);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
+  .ozdobnik .pelny { fill: var(--bordo); stroke: none; }
+
+  .szczegoly {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    margin: 32px 0;
+    padding: 0;
+    border-block: 1px solid var(--tusz);
+  }
+  .szczegoly div { padding: 16px 6px; }
+  .szczegoly div + div { border-left: 1px solid var(--linia); }
+  .szczegoly dt { color: var(--tusz-jasny); font-style: italic; font-size: 1rem; }
+  .szczegoly dd { margin: 0; font-size: 1.45rem; font-weight: 700; line-height: 1.25; }
+
+  h2 { margin: 0 0 .5em; font-size: 1.75rem; line-height: 1.2; }
+
+  form { text-align: left; }
+  .etykieta, legend { padding: 0; font-size: 1.2rem; font-weight: 700; }
+
+  input[type="text"] {
+    width: 100%;
+    margin: 4px 0 28px;
+    padding: 8px 2px;
+    color: var(--tusz);
+    font: italic 1.4rem/1.4 "Palatino Linotype", Georgia, serif;
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid var(--tusz);
+    border-radius: 0;
+  }
+
+  fieldset { margin: 0 0 28px; padding: 0; border: 0; min-width: 0; }
+
+  .temat {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 12px 4px;
+    border-bottom: 1px solid var(--linia);
+    cursor: pointer;
+  }
+  .temat:hover { background: #e9dcc0; }
+  .temat input {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    accent-color: var(--bordo);
+  }
+  .temat b { display: block; font-size: 1.2rem; line-height: 1.3; }
+  .temat span span { color: var(--tusz-jasny); font-style: italic; font-size: 1rem; }
+  .temat:has(input:checked) b { color: var(--bordo); }
+
+  button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    color: var(--papier);
+    font: 700 1.35rem/1.3 "Bodoni MT", "Bodoni 72", Didot, "Palatino Linotype", Georgia, serif;
+    background: var(--bordo);
+    border: 0;
+    border-radius: 0;
+    outline: 1px solid var(--bordo);
+    outline-offset: 3px;
+    cursor: pointer;
+  }
+  button:hover { background: #5e1520; }
+
+  input:focus-visible, a:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--bordo);
+    outline-offset: 4px;
+  }
+  button:focus-visible { outline: 3px solid var(--tusz); }
+
+  #potwierdzenie { margin-top: 32px; }
+  #potwierdzenie h2 { color: var(--bordo); }
+  #potwierdzenie textarea {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    color: var(--tusz);
+    font: 1rem/1.5 "Palatino Linotype", Georgia, serif;
+    background: #faf5e8;
+    border: 1px solid var(--linia);
+    resize: vertical;
+  }
+  a { color: var(--bordo); overflow-wrap: anywhere; }
+
+  @media (max-width: 460px) {
+    .szczegoly { grid-template-columns: 1fr; }
+    .szczegoly div { padding: 10px 6px; }
+    .szczegoly div + div { border-left: 0; border-top: 1px solid var(--linia); }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="rog" viewBox="0 0 48 48">
+    <path d="M3 45V3h42M9 45V18C9 12 12 9 18 9h27M14 34c0-12 8-20 20-20 7 0 9 8 3 10-4 1-6-4-3-6M14 34c0 7 8 9 10 3 1-4-4-6-6-3M16 16l12 12"/>
+  </symbol>
+</svg>
+
+<main class="karta">
+  <svg class="naroznik lg" aria-hidden="true"><use href="#rog"/></svg>
+  <svg class="naroznik pg" aria-hidden="true"><use href="#rog"/></svg>
+  <svg class="naroznik ld" aria-hidden="true"><use href="#rog"/></svg>
+  <svg class="naroznik pd" aria-hidden="true"><use href="#rog"/></svg>
+
+  <p class="wstep">Mam zaszczyt i niekłamaną przyjemność zaprosić na moje</p>
+  <h1>Urodziny</h1>
+  <p>Przewiduje się wyborne towarzystwo, stosowny poczęstunek oraz konwersację na poziomie, przynajmniej do deseru.</p>
+
+  <dl class="szczegoly">
+    <div><dt>Dzień</dt><dd>Sobota</dd></div>
+    <div><dt>Godzina</dt><dd>18:00</dd></div>
+    <div><dt>Miejsce</dt><dd>Mój dom</dd></div>
+  </dl>
+
+  <svg class="ozdobnik" viewBox="0 0 200 30" aria-hidden="true">
+    <path d="M86 15C70 0 50 2 46 13c-3 9 10 12 12 4 1-5-6-6-7-2M46 15H4M114 15c16-15 36-13 40-2 3 9-10 12-12 4-1-5 6-6 7-2M154 15h42"/>
+    <path class="pelny" d="M100 5l9 10-9 10-9-10z"/>
+  </svg>
+
+  <h2>Uprasza się o odpowiedź</h2>
+
+  <form id="formularz">
+    <label class="etykieta" for="imie">Imię gościa</label>
+    <input type="text" id="imie" name="imie" autocomplete="given-name" maxlength="80" required>
+
+    <fieldset>
+      <legend>Temat rozmowy</legend>
+      <label class="temat">
+        <input type="radio" name="temat" value="polityka" required>
+        <span><b>Polityka</b><span>Dla osób o mocnych nerwach i donośnym głosie</span></span>
+      </label>
+      <label class="temat">
+        <input type="radio" name="temat" value="pogoda">
+        <span><b>Pogoda</b><span>Wybór nienaganny, prawdziwie angielski</span></span>
+      </label>
+      <label class="temat">
+        <input type="radio" name="temat" value="remont">
+        <span><b>Remont</b><span>Opowieść grozy w wielu tomach</span></span>
+      </label>
+    </fieldset>
+
+    <button type="submit">Potwierdzam</button>
+  </form>
+
+  <section id="potwierdzenie" tabindex="-1" hidden>
+    <h2>Jeszcze tylko „Wyślij”</h2>
+    <p>List jest gotowy w Twoim programie pocztowym. Wyślij go, aby potwierdzenie do mnie dotarło.</p>
+    <p>Nic się nie otworzyło? <a id="ponow" href="#">Spróbuj ponownie</a> albo prześlij poniższą treść na adres <a id="adres" href="#"></a>.</p>
+    <textarea id="tresc" rows="5" readonly aria-label="Treść wiadomości"></textarea>
+  </section>
+</main>
+
+<script>
+  // Adres, na który przychodzą potwierdzenia
+  const EMAIL = "ja@example.com";
+
+  const formularz = document.getElementById("formularz");
+  const imie = document.getElementById("imie");
+  const potwierdzenie = document.getElementById("potwierdzenie");
+
+  document.getElementById("adres").textContent = EMAIL;
+  document.getElementById("adres").href = "mailto:" + EMAIL;
+
+  // Same spacje to nie imię
+  function sprawdzImie() {
+    imie.setCustomValidity(imie.value.trim() ? "" : "Proszę wpisać imię.");
+  }
+  sprawdzImie();
+
+  formularz.addEventListener("input", () => {
+    sprawdzImie();
+    potwierdzenie.hidden = true; // po zmianie danych stara treść jest nieaktualna
+  });
+
+  formularz.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const gosc = imie.value.trim();
+    const temat = new FormData(formularz).get("temat");
+
+    const tytul = `Potwierdzenie na urodziny: ${gosc}`;
+    const tresc = [
+      "Potwierdzam obecność na urodzinach (sobota, 18:00).",
+      "",
+      `Imię: ${gosc}`,
+      `Temat rozmowy: ${temat}`
+    ].join("\r\n");
+
+    const link = `mailto:${EMAIL}?subject=${encodeURIComponent(tytul)}&body=${encodeURIComponent(tresc)}`;
+
+    document.getElementById("ponow").href = link;
+    document.getElementById("tresc").value = tresc;
+    potwierdzenie.hidden = false;
+    potwierdzenie.focus();
+
+    window.location.href = link;
+  });
+</script>
+</body>
+</html>
