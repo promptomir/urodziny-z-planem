@@ -4,6 +4,8 @@ Zaproszenie na urodziny, na którym gość z góry wybiera temat i czas rozmowy.
 
 Projekt z odcinka 2 serii „Nie rób tego sam” na kanale Pomysłowy Promptomir. Kod napisał Claude Code.
 
+**Zobacz, jak działa:** https://urodziny-z-planem.vercel.app
+
 ## Jak uruchomić
 
 1. Pobierz projekt: zielony przycisk **Code**, potem **Download ZIP**. Rozpakuj.
